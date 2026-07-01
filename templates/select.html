@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Select Movie{% endblock %}
+
+{% block content %}
+<div class="content" style="display: flex; flex-direction: column; gap: 10px;">
+  <h1 class="heading">Select a Movie</h1>
+
+  {% for movie in movies %}
+    <p>
+      <a href="{{ url_for('add_movie', movie_id=movie['id'], ranking=loop.index) }}">
+        {{ movie['title'] }} ({{ movie['release_date'][:4] }})
+      </a>
+    </p>
+  {% endfor %}
+</div>
+{% endblock %}
